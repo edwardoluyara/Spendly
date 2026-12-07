@@ -3,6 +3,7 @@ import uuid
 from django.db import models
 from django.utils import timezone
 
+
 class SyncModel(models.Model):
     """Base for every record the Android app syncs."""
 

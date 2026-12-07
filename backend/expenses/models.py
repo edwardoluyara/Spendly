@@ -11,10 +11,9 @@ from core.models import SyncModel
 class Category(SyncModel):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="categories"
-
     )
     name = models.CharField(max_length=60)
-    color = models.CharField(max_length=7, default="#6B7280") # hex, e.g. #FF8800
+    color = models.CharField(max_length=7, default="#6B7280")  # hex, e.g. #FF8800
     icon = models.CharField(max_length=40, default="category")
 
     class Meta:
@@ -64,7 +63,11 @@ class Budget(SyncModel):
     )
     # null category = overall monthly budget
     category = models.ForeignKey(
-        Category, null=True, blank=True, on_delete=models.PROTECT, related_name="budgets"
+        Category,
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="budgets",
     )
     amount = models.DecimalField(
         max_digits=12,
@@ -92,4 +95,3 @@ class Budget(SyncModel):
 
     def __str__(self):
         return f"Budget {self.amount} for {self.month:%Y-%m}"
-    
