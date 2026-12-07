@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+
+# Secrets
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Android (used later)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.jks
+*.keystore
